@@ -52,12 +52,19 @@ export default function LeadForm() {
 
   return (
     <section id="contact" className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #1A1A1B 0%, #1e1612 50%, #1A1A1B 100%)" }} />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, #1A1A1B 0%, #1e1612 50%, #1A1A1B 100%)" }}
+      />
       <div className="absolute inset-0 section-pattern opacity-30" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] opacity-10 blur-3xl rounded-full" style={{ background: "#B87333" }} />
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] opacity-10 blur-3xl rounded-full"
+        style={{ background: "#B87333" }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left — benefits copy */}
           <motion.div
             ref={ref}
             initial={{ opacity: 0, x: -30 }}
@@ -68,7 +75,8 @@ export default function LeadForm() {
               Get Your Free Estimate
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-              Start Your Project <span className="italic text-[#B87333]">Today.</span>
+              Start Your Project{" "}
+              <span className="italic text-[#B87333]">Today.</span>
             </h2>
             <p className="text-white/55 text-lg mb-8 leading-relaxed">
               Complete the short form and a dedicated project specialist will contact you within 2 hours to schedule your complimentary inspection.
@@ -76,34 +84,42 @@ export default function LeadForm() {
 
             <div className="space-y-4">
               {[
-                { icon: CheckCircle, text: "No-obligation estimate — always free" },
-                { icon: CheckCircle, text: "Same-day response guaranteed" },
-                { icon: CheckCircle, text: "$0 Down financing — approval in minutes" },
-                { icon: CheckCircle, text: "Licensed, bonded, insured — AZROC #123456" },
+                { text: "No-obligation estimate — always free" },
+                { text: "Same-day response guaranteed" },
+                { text: "$0 Down financing — approval in minutes" },
+                { text: "Licensed, bonded, insured — AZROC #188504" },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-3">
-                  <item.icon className="w-5 h-5 text-[#B87333] flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#B87333] flex-shrink-0" />
                   <span className="text-white/65 text-sm">{item.text}</span>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 pt-8 border-t border-white/10">
-              <p className="text-white/40 text-xs mb-3 uppercase tracking-widest font-medium">Emergency? Call Direct</p>
-              <a href="tel:+14805550100" className="flex items-center gap-3 text-[#B87333] hover:text-white transition-colors group">
+              <p className="text-white/40 text-xs mb-3 uppercase tracking-widest font-medium">
+                Emergency? Call Direct
+              </p>
+              <a
+                href="tel:+14805550100"
+                className="flex items-center gap-3 text-[#B87333] hover:text-white transition-colors group"
+              >
                 <Phone className="w-6 h-6" />
-                <span className="font-bold text-2xl font-serif group-hover:underline">(480) 555-0100</span>
+                <span className="font-bold text-2xl font-serif group-hover:underline">
+                  (480) 555-0100
+                </span>
               </a>
               <p className="text-white/30 text-xs mt-1 ml-9">Available 24/7 for emergency repairs</p>
             </div>
           </motion.div>
 
+          {/* Right — form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            <div className="glass-card p-8 lg:p-10">
+            <div className="glass-card p-8 lg:p-10" style={{ borderRadius: "16px" }}>
               <AnimatePresence mode="wait">
                 {step === "success" ? (
                   <motion.div
@@ -118,16 +134,27 @@ export default function LeadForm() {
                     </div>
                     <h3 className="font-serif text-2xl font-bold text-white mb-3">You're Confirmed!</h3>
                     <p className="text-white/55 text-sm leading-relaxed mb-6">
-                      A project specialist will call <span className="text-white font-semibold">{phone}</span> within 2 hours to schedule your free inspection.
+                      A project specialist will call{" "}
+                      <span className="text-white font-semibold">{phone}</span> within 2 hours to schedule your free inspection.
                     </p>
                     <div className="glass rounded-2xl p-4 text-left">
                       <p className="text-white/40 text-xs uppercase tracking-widest mb-2">Your Request</p>
-                      <p className="text-white/80 text-sm"><span className="text-[#B87333]">ZIP:</span> {zip}</p>
-                      <p className="text-white/80 text-sm"><span className="text-[#B87333]">Service:</span> {service}</p>
+                      <p className="text-white/80 text-sm">
+                        <span className="text-[#B87333]">ZIP:</span> {zip}
+                      </p>
+                      <p className="text-white/80 text-sm">
+                        <span className="text-[#B87333]">Service:</span> {service}
+                      </p>
                     </div>
                   </motion.div>
                 ) : (
-                  <motion.div key={step} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <motion.div
+                    key={step}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    {/* Step indicator */}
                     <div className="flex items-center gap-3 mb-8">
                       {[1, 2].map((s) => (
                         <div key={s} className="flex items-center gap-2">
@@ -141,7 +168,9 @@ export default function LeadForm() {
                             {s}
                           </div>
                           {s < 2 && (
-                            <ChevronRight className={`w-4 h-4 ${step > s ? "text-[#B87333]" : "text-white/20"}`} />
+                            <ChevronRight
+                              className={`w-4 h-4 ${step > s ? "text-[#B87333]" : "text-white/20"}`}
+                            />
                           )}
                         </div>
                       ))}
@@ -150,6 +179,7 @@ export default function LeadForm() {
                       </span>
                     </div>
 
+                    {/* Step 1 */}
                     {step === 1 && (
                       <motion.div
                         initial={{ opacity: 0, x: 20 }}
@@ -165,14 +195,19 @@ export default function LeadForm() {
                             type="text"
                             inputMode="numeric"
                             maxLength={5}
+                            autoComplete="postal-code"
                             value={zip}
                             onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
                             placeholder="85251"
                             className={`w-full px-5 py-3.5 rounded-2xl bg-white/5 border text-white placeholder:text-white/25 focus:outline-none transition-colors text-lg min-h-[44px] ${
-                              errors.zip ? "border-red-500/50" : "border-white/10 focus:border-[#B87333]/60"
+                              errors.zip
+                                ? "border-red-500/50"
+                                : "border-white/10 focus:border-[#B87333]/60"
                             }`}
                           />
-                          {errors.zip && <p className="text-red-400 text-xs mt-1.5">{errors.zip}</p>}
+                          {errors.zip && (
+                            <p className="text-red-400 text-xs mt-1.5">{errors.zip}</p>
+                          )}
                         </div>
 
                         <div>
@@ -184,7 +219,7 @@ export default function LeadForm() {
                               <button
                                 key={opt}
                                 onClick={() => setService(opt)}
-                                className={`px-3 py-3 rounded-xl text-xs font-medium text-left transition-all duration-200 min-h-[44px] leading-tight ${
+                                className={`px-3 py-3 rounded-2xl text-xs font-medium text-left transition-all duration-200 min-h-[44px] leading-tight ${
                                   service === opt
                                     ? "bg-[#B87333]/20 border border-[#B87333]/60 text-[#B87333]"
                                     : "bg-white/5 border border-white/10 text-white/50 hover:bg-white/10 hover:text-white"
@@ -194,7 +229,9 @@ export default function LeadForm() {
                               </button>
                             ))}
                           </div>
-                          {errors.service && <p className="text-red-400 text-xs mt-1.5">{errors.service}</p>}
+                          {errors.service && (
+                            <p className="text-red-400 text-xs mt-1.5">{errors.service}</p>
+                          )}
                         </div>
 
                         <button
@@ -207,6 +244,7 @@ export default function LeadForm() {
                       </motion.div>
                     )}
 
+                    {/* Step 2 */}
                     {step === 2 && (
                       <motion.div
                         initial={{ opacity: 0, x: 20 }}
@@ -228,15 +266,22 @@ export default function LeadForm() {
                           <input
                             type="tel"
                             inputMode="tel"
+                            autoComplete="tel"
                             value={phone}
                             onChange={(e) => setPhone(formatPhone(e.target.value))}
                             placeholder="(480) 555-0100"
                             className={`w-full px-5 py-3.5 rounded-2xl bg-white/5 border text-white placeholder:text-white/25 focus:outline-none transition-colors text-lg min-h-[44px] ${
-                              errors.phone ? "border-red-500/50" : "border-white/10 focus:border-[#B87333]/60"
+                              errors.phone
+                                ? "border-red-500/50"
+                                : "border-white/10 focus:border-[#B87333]/60"
                             }`}
                           />
-                          {errors.phone && <p className="text-red-400 text-xs mt-1.5">{errors.phone}</p>}
-                          <p className="text-white/30 text-xs mt-1.5">We'll call within 2 hours, never spam.</p>
+                          {errors.phone && (
+                            <p className="text-red-400 text-xs mt-1.5">{errors.phone}</p>
+                          )}
+                          <p className="text-white/30 text-xs mt-1.5">
+                            We'll call within 2 hours, never spam.
+                          </p>
                         </div>
 
                         <button

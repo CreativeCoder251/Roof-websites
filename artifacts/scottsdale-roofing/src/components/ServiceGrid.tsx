@@ -12,7 +12,6 @@ const services = [
     features: ["Free color-match inspection", "50-year tile warranty", "Heat-shield underlayment"],
     gradient: "from-amber-900/30 to-orange-900/20",
     accent: "#B87333",
-    hoverBg: "rgba(184,115,51,0.05)",
   },
   {
     icon: Droplets,
@@ -23,7 +22,6 @@ const services = [
     features: ["R-6.5 insulation value", "Seamless waterproof barrier", "85% solar reflectance"],
     gradient: "from-teal-900/30 to-cyan-900/20",
     accent: "#4ECDC4",
-    hoverBg: "rgba(78,205,196,0.05)",
   },
   {
     icon: CloudLightning,
@@ -34,33 +32,54 @@ const services = [
     features: ["24/7 emergency response", "Insurance claim support", "72-hour repair guarantee"],
     gradient: "from-blue-900/30 to-indigo-900/20",
     accent: "#60A5FA",
-    hoverBg: "rgba(96,165,250,0.05)",
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 44 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      delay: i * 0.2, // 0.2s stagger between each card
+      ease: [0.25, 0.8, 0.25, 1],
+    },
+  }),
+};
+
 function ServiceCard({ service, index }: { service: typeof services[0]; index: number }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.15 }}
+      custom={index}
+      variants={cardVariants}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
       className="service-card group p-8 flex flex-col"
     >
-      <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-      
+      <div
+        className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+      />
+
       <div className="relative z-10 flex flex-col h-full">
         <div
           className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
-          style={{ background: `${service.accent}20`, border: `1px solid ${service.accent}30` }}
+          style={{
+            background: `${service.accent}20`,
+            border: `1px solid ${service.accent}30`,
+          }}
         >
           <service.icon className="w-7 h-7" style={{ color: service.accent }} />
         </div>
 
-        <div className="mb-1 text-xs font-semibold tracking-widest uppercase" style={{ color: service.accent }}>
+        <div
+          className="mb-1 text-xs font-semibold tracking-widest uppercase"
+          style={{ color: service.accent }}
+        >
           {service.tagline}
         </div>
 
@@ -71,7 +90,10 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
         <div className="space-y-2 mb-6 card-reveal">
           {service.features.map((f) => (
             <div key={f} className="flex items-center gap-2.5 text-sm text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: service.accent }} />
+              <span
+                className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                style={{ backgroundColor: service.accent }}
+              />
               {f}
             </div>
           ))}
@@ -111,7 +133,8 @@ export default function ServiceGrid() {
             Elite Services
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Roofing Solutions for <span className="italic text-[#B87333]">Discerning</span> Homeowners
+            Roofing Solutions for{" "}
+            <span className="italic text-[#B87333]">Discerning</span> Homeowners
           </h2>
           <p className="text-white/50 text-lg max-w-2xl mx-auto">
             Every project is managed by a dedicated project lead. No subcontractors. No shortcuts.
